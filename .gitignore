@@ -10,8 +10,8 @@ env/
 Thumbs.db
 
 # Course-provided drug review datasets
-drugLibTrain_raw*.tsv
-drugLib*Test_raw*.tsv
+drugLibTrain_raw.tsv
+drugLibTest_raw.tsv
 
 # Python cache
 __pycache__/
@@ -32,7 +32,3 @@ env/
 # Operating system files
 .DS_Store
 Thumbs.db
-
-# Course-provided datasets
-drugLibTrain_raw*.tsv
-drugLibTest_raw*.tsv
