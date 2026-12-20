@@ -1,34 +1,55 @@
 # Drug-Review Assistant
 
-A drug-review analysis project developed as part of **HPE DSI 313: Natural Language Processing** coursework.
+A natural language processing project developed as part of **HPE DSI 313: Natural Language Processing** coursework.
 
-The project explores how word embeddings and machine learning can help find relevant patient reviews based on meaning rather than just matching exact words. It also includes a sentiment classification model and a simple review assistant that brings these techniques together.
+This project explores how word embeddings and machine learning can be used to search patient drug reviews by meaning and analyze their sentiment. The final part brings these techniques together in a simple drug-review assistant.
 
 ## Project Overview
 
-The notebook works with patient drug reviews and explores four main areas:
+The project uses patient reviews to explore four areas of NLP and machine learning.
 
 ### 1. Training Word Embeddings with GloVe
+
 - Built a GloVe model using word co-occurrence information from the drug reviews.
 - Implemented the GloVe weighting function and training loss.
 - Compared the learned word relationships with pre-trained GloVe embeddings.
 
 ### 2. Keyword Search and Semantic Search
+
 - Implemented TF-IDF-based keyword search.
-- Used pre-trained GloVe embeddings to represent review text as numerical vectors.
-- Compared the two approaches to see how they retrieve reviews for a given query.
+- Used pre-trained GloVe embeddings to represent reviews as numerical vectors.
+- Compared the two approaches to explore how they retrieve relevant reviews for a search query.
 
 ### 3. Sentiment Classification with LSTM
+
 - Built a sentiment classification model using GloVe embeddings and an LSTM network.
 - Examined training and validation loss and accuracy.
-- Experimented with dropout to observe its effect on model performance.
-- Compared the results with simpler baseline approaches.
+- Experimented with dropout and compared the resulting model performance.
+- Compared the LSTM results with a Logistic Regression baseline.
 
 ### 4. Drug-Review Assistant
-- Combined embedding-based search with sentiment classification.
+
+- Combined embedding-based review retrieval with sentiment classification.
 - Retrieved patient reviews related to a user's question.
-- Displayed information about the drugs, conditions, ratings, and matching reviews.
-- Summarized how many of the retrieved patients gave their drug a rating of 7 or higher.
+- Displayed relevant information, including drug names, medical conditions, ratings, and review excerpts.
+- Included sentiment predictions for retrieved reviews.
+- Reported how many of the retrieved patients gave their drug a rating of 7 or higher.
+
+The assistant uses embedding-based search and a Logistic Regression sentiment classifier.
+
+## Selected Results
+
+Some results from the experiments:
+
+| Experiment | Result |
+|---|---:|
+| Custom GloVe training loss after 20 epochs | 0.0126 |
+| GloVe + LSTM validation accuracy | 75.2% |
+| GloVe + LSTM with 0.3 dropout validation accuracy | 71.9% |
+| Logistic Regression test accuracy | 70.9% |
+| Always-positive test baseline accuracy | 64.7% |
+
+The dropout experiment did not improve validation accuracy in this run. Comparing these results helped illustrate how different model choices can affect performance.
 
 ## Technologies and Libraries
 
@@ -41,30 +62,21 @@ The notebook works with patient drug reviews and explores four main areas:
 - Pandas and NumPy
 - Matplotlib
 
-## Selected Results
-
-A few results from the notebook:
-
-| Experiment | Result |
-|---|---:|
-| Custom GloVe training loss after 20 epochs | 0.0126 |
-| LSTM validation accuracy | 75.2% |
-| LSTM with 0.3 dropout validation accuracy | 71.9% |
-| Logistic regression test accuracy | 70.9% |
-| Always-positive test baseline | 64.7% |
-
-The dropout experiment did not improve validation accuracy in this run. This was a useful reminder that changing a model does not automatically improve its performance.
-
 ## Running the Notebook
 
 The project was developed in Google Colab.
 
 1. Open the notebook in Google Colab.
-2. Upload the required `drugLibTrain_raw.tsv` and `drugLibTest_raw.tsv` dataset files when prompted.
-3. Run the notebook cells from top to bottom.
-4. Allow the required libraries and pre-trained GloVe embeddings to load.
+2. Download the following two datasets from the course Moodle materials:
+   - `drugLibTrain_raw.tsv`
+   - `drugLibTest_raw.tsv`
+3. Run the setup and dataset-loading cell.
+4. When prompted, upload the training dataset, followed by the test dataset.
+5. Continue running the notebook cells in order.
 
-The original dataset files are not included in this repository.
+The datasets are not included in this repository. The notebook requests them during execution if they are not already available.
+
+The first run also downloads the pre-trained GloVe embeddings through Gensim, so an internet connection is required.
 
 ## Repository Contents
 
@@ -73,9 +85,9 @@ The original dataset files are not included in this repository.
 
 ## Limitations
 
-This project is an educational prototype based on historical patient reviews. Search relevance and sentiment predictions are not medical recommendations and should not be used to make treatment decisions.
+This project is an educational prototype based on historical patient reviews. Its search results and sentiment predictions should not be interpreted as medical advice or used to make treatment decisions.
 
-The results also depend on the available review data, embedding coverage, and model configuration. The assistant retrieves and analyzes existing reviews; it does not establish whether a drug is medically appropriate or effective for an individual patient.
+The results depend on the available review data, embedding coverage, and model configuration. The assistant retrieves and analyzes existing reviews; it does not determine whether a drug is appropriate or effective for an individual patient.
 
 ## Academic Context
 
