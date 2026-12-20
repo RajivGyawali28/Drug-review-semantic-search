@@ -80,17 +80,17 @@ The first run also downloads the pre-trained GloVe embeddings through Gensim, so
 
 ## Repository Contents
 
-- `notebooks/HW1_drug_review_assistant.ipynb` – Main notebook containing the implementation, experiments, results, and written reflections.
-- `AI_Use_Log.pdf` – Documentation of AI assistance used during the assignment.
+- `notebooks/Main_drug_review_assistant.ipynb` – Main notebook containing the implementation, experiments, results, and written reflections.
+- `AI_Usage_Log.pdf` – Documentation of AI assistance used during the assignment.
 
 ## Limitations
 
 This project is an educational prototype based on historical patient reviews. Its search results and sentiment predictions should not be interpreted as medical advice or used to make treatment decisions.
 
-The results depend on the available review data, embedding coverage, and model configuration. The assistant retrieves and analyzes existing reviews; it does not determine whether a drug is appropriate or effective for an individual patient.
+The results depend on the available review data, embedding coverage, and model configuration. The assistant retrieves and analyzes existing reviews and there are slight mismatches in sentiment analysis which could be refined further with better input and training in the future.
 
 ## Academic Context
 
-Developed as part of **HPE DSI 313: Natural Language Processing**, Homework 1: *Build a Drug-Review Assistant with Embeddings*.
+Developed as part of **HPE DSI 313: Natural Language Processing**, Main Assignment 1: *Build a Drug-Review Assistant with Embeddings*.
 
-AI assistance was used during development and documented in the accompanying AI-use log.
+AI assistance was used during development and documented in the accompanying AI-use log, but AI was used as a tool while incorporating the idea that conceptual understanding of concepts have no alternatives and this assignment is no exception to it.
