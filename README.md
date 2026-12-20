@@ -67,7 +67,7 @@ The dropout experiment did not improve validation accuracy in this run. Comparin
 The project was developed in Google Colab.
 
 1. Open the notebook in Google Colab.
-2. Download the following two datasets from the course Moodle materials:
+2. Download the following two datasets from the data folder of this repository:
    - `drugLibTrain_raw.tsv`
    - `drugLibTest_raw.tsv`
 3. Run the setup and dataset-loading cell.
